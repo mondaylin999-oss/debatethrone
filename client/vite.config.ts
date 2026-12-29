@@ -8,6 +8,7 @@ const clientDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react()],
   root: clientDir,
+  base: "./",
   build: {
     outDir: path.join(clientDir, "dist"),
     emptyOutDir: true,

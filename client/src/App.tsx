@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 type Motion = { id: string; title: string; theme: string };
 type Turn = { id: number; role: string; agent: string; content: string };
@@ -31,6 +31,12 @@ type ProgressRow = {
   created_at: string;
 };
 
+const PHASES = [
+  { id: "awaiting_user", label: "Speech" },
+  { id: "awaiting_rebuttal", label: "Rebuttal" },
+  { id: "done", label: "Verdict" },
+] as const;
+
 async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     headers: { "Content-Type": "application/json" },
@@ -41,6 +47,15 @@ async function api<T>(path: string, options?: RequestInit): Promise<T> {
   return data as T;
 }
 
+function phaseIndex(phase: string) {
+  const index = PHASES.findIndex((item) => item.id === phase);
+  return index < 0 ? 0 : index;
+}
+
+function phaseLabel(phase: string) {
+  return PHASES.find((item) => item.id === phase)?.label ?? phase.replace("_", " ");
+}
+
 export default function App() {
   const [motions, setMotions] = useState<Motion[]>([]);
   const [motionId, setMotionId] = useState("ai-exams");
@@ -49,12 +64,20 @@ export default function App() {
   const [difficulty, setDifficulty] = useState("standard");
   const [session, setSession] = useState<Session | null>(null);
   const [draft, setDraft] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"start" | "turn" | null>(null);
   const [error, setError] = useState("");
   const [provider, setProvider] = useState("rule-based");
   const [progress, setProgress] = useState<ProgressRow[]>([]);
   const [history, setHistory] = useState<Session[]>([]);
   const [view, setView] = useState<"floor" | "progress">("floor");
+  const pagesDemo = Boolean((globalThis as { __STATIC_APP_ID__?: string }).__STATIC_APP_ID__);
+  const floorRef = useRef<HTMLElement>(null);
+
+  function revealFloor() {
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      floorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   useEffect(() => {
     api<{ llm: { provider: string } }>("/api/health").then((h) => setProvider(h.llm.provider));
@@ -73,7 +96,7 @@ export default function App() {
 
   async function startRound(event: FormEvent) {
     event.preventDefault();
-    setBusy(true);
+    setBusy("start");
     setError("");
     try {
       const created = await api<Session>("/api/sessions", {
@@ -89,17 +112,18 @@ export default function App() {
       setDraft("");
       setView("floor");
       await refreshMeta();
+      revealFloor();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   async function sendSpeech(event: FormEvent) {
     event.preventDefault();
     if (!session) return;
-    setBusy(true);
+    setBusy("turn");
     setError("");
     try {
       const updated = await api<Session>(`/api/sessions/${session.id}/turn`, {
@@ -112,7 +136,7 @@ export default function App() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Turn failed");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -120,6 +144,7 @@ export default function App() {
     const loaded = await api<Session>(`/api/sessions/${id}`);
     setSession(loaded);
     setView("floor");
+    revealFloor();
   }
 
   const prompt =
@@ -129,41 +154,55 @@ export default function App() {
         ? "Your rebuttal and answer to the question"
         : "";
 
+  const selectedMotion = motions.find((m) => m.id === motionId);
+  const currentPhase = session ? phaseIndex(session.phase) : -1;
+
   return (
     <div className="shell">
-      <header className="hero">
-        <div>
-          <p className="eyebrow">HackTheThrone · Agentic AI</p>
-          <h1>DebateThrone</h1>
-          <p className="lede">
-            Spar with an opponent agent, then face a judge and a coach. Offline scripts work with no key.
-          </p>
+      <header className="topbar">
+        <div className="brand">
+          <span className="mark" aria-hidden="true">DT</span>
+          <div>
+            <p className="eyebrow">HackTheThrone · Agentic AI</p>
+            <h1>DebateThrone</h1>
+          </div>
         </div>
-        <div className="hero-side">
-          <span className="pill">{provider === "rule-based" ? "Offline scripted agents" : `LLM: ${provider}`}</span>
-          <nav>
+        <div className="topbar-side">
+          <div className="pills">
+            {pagesDemo && <span className="pill pill-demo">GitHub Pages demo</span>}
+            <span className="pill">{provider === "rule-based" ? "Offline scripted agents" : `LLM: ${provider}`}</span>
+          </div>
+          <nav aria-label="Primary">
             <button className={view === "floor" ? "active" : ""} onClick={() => setView("floor")}>Floor</button>
             <button className={view === "progress" ? "active" : ""} onClick={() => { setView("progress"); refreshMeta(); }}>Progress</button>
           </nav>
         </div>
       </header>
 
-      {error && <div className="banner">{error}</div>}
+      <p className="lede">
+        Spar with an opponent agent, then face a judge and a coach. Offline scripts work with no key.
+      </p>
+
+      {error && <div className="banner" role="alert">{error}</div>}
 
       {view === "floor" && (
         <div className="layout">
           <form className="card setup" onSubmit={startRound}>
+            <div className="card-kicker">Round setup</div>
             <h2>Take the floor</h2>
             <label>
               Motion
               <select value={motionId} onChange={(e) => setMotionId(e.target.value)}>
                 {motions.map((m) => (
-                  <option key={m.id} value={m.id}>{m.theme}: {m.title}</option>
+                  <option key={m.id} value={m.id}>{m.title}</option>
                 ))}
               </select>
             </label>
-            {!customMotion.trim() && (
-              <p className="hint">{motions.find((m) => m.id === motionId)?.title}</p>
+            {!customMotion.trim() && selectedMotion && (
+              <blockquote className="motion-preview">
+                <small>{selectedMotion.theme}</small>
+                {selectedMotion.title}
+              </blockquote>
             )}
             <label>
               Or write a custom motion
@@ -175,34 +214,79 @@ export default function App() {
             </label>
             <fieldset>
               <legend>Your side</legend>
-              <label className="inline"><input type="radio" checked={userSide === "for"} onChange={() => setUserSide("for")} /> For</label>
-              <label className="inline"><input type="radio" checked={userSide === "against"} onChange={() => setUserSide("against")} /> Against</label>
+              <div className="choice-row">
+                <label className={`choice ${userSide === "for" ? "on" : ""}`}>
+                  <input type="radio" name="side" checked={userSide === "for"} onChange={() => setUserSide("for")} />
+                  For
+                </label>
+                <label className={`choice ${userSide === "against" ? "on" : ""}`}>
+                  <input type="radio" name="side" checked={userSide === "against"} onChange={() => setUserSide("against")} />
+                  Against
+                </label>
+              </div>
             </fieldset>
-            <label>
-              Difficulty
-              <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-                <option value="novice">Novice</option>
-                <option value="standard">Standard</option>
-                <option value="champion">Champion</option>
-              </select>
-            </label>
-            <button className="primary" disabled={busy} type="submit">
-              {busy ? "Calling the opponent…" : "Start sparring"}
+            <fieldset>
+              <legend>Difficulty</legend>
+              <div className="choice-row three">
+                {(["novice", "standard", "champion"] as const).map((level) => (
+                  <label key={level} className={`choice ${difficulty === level ? "on" : ""}`}>
+                    <input
+                      type="radio"
+                      name="difficulty"
+                      checked={difficulty === level}
+                      onChange={() => setDifficulty(level)}
+                    />
+                    {level[0].toUpperCase() + level.slice(1)}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <button className="primary" disabled={Boolean(busy)} type="submit">
+              {busy === "start" ? "Calling the opponent…" : "Start sparring"}
             </button>
             <p className="hint">Seeded demo rounds are in Progress. Start a new round to try the live agents.</p>
           </form>
 
-          <section className="card floor">
-            {!session && <p className="hint">Pick a motion and start. The opponent opens first.</p>}
+          <section className="card floor" ref={floorRef}>
+            {!session && (
+              <div className="empty">
+                <p className="card-kicker">The chamber is ready</p>
+                <h2>Pick a motion and start</h2>
+                <p className="hint">The opponent opens first. After two speeches, the judge scores the round and the coach writes a stronger sample.</p>
+                <div className="agents">
+                  <article>
+                    <b>Opponent</b>
+                    <span>Opening, rebuttal, cross-exam</span>
+                  </article>
+                  <article>
+                    <b>Judge</b>
+                    <span>Argument, evidence, rebuttal, clarity</span>
+                  </article>
+                  <article>
+                    <b>Coach</b>
+                    <span>Notes and a sample rebuttal</span>
+                  </article>
+                </div>
+              </div>
+            )}
             {session && (
               <>
                 <div className="floor-head">
                   <div>
+                    <p className="card-kicker">Live round</p>
                     <h2>{session.motionTitle}</h2>
                     <p className="hint">You are {session.userSide} · {session.difficulty}</p>
                   </div>
-                  <span className="phase">{session.phase.replace("_", " ")}</span>
+                  <span className="phase">{phaseLabel(session.phase)}</span>
                 </div>
+                <ol className="stepper" aria-label="Round progress">
+                  {PHASES.map((item, index) => (
+                    <li key={item.id} className={index <= currentPhase ? "done" : ""}>
+                      <i />
+                      {item.label}
+                    </li>
+                  ))}
+                </ol>
                 {session.trace && session.trace.length > 0 && (
                   <ul className="trace">
                     {session.trace.map((line, i) => <li key={i}>{line}</li>)}
@@ -217,29 +301,46 @@ export default function App() {
                   ))}
                 </div>
                 {session.phase !== "done" && (
-                  <form onSubmit={sendSpeech}>
+                  <form className="composer" onSubmit={sendSpeech}>
                     <label>
                       {prompt}
                       <textarea rows={5} value={draft} onChange={(e) => setDraft(e.target.value)} required />
                     </label>
-                    <button className="primary" disabled={busy} type="submit">
-                      {busy ? "Agents thinking…" : "Send speech"}
+                    <button className="primary" disabled={Boolean(busy)} type="submit">
+                      {busy === "turn" ? "Agents thinking…" : "Send speech"}
                     </button>
                   </form>
                 )}
                 {session.scores && (
                   <div className="scores">
-                    <h3>Judge · {session.scores.total}/100</h3>
+                    <div className="score-hero">
+                      <div>
+                        <p className="card-kicker">Judge</p>
+                        <h3>Round score</h3>
+                      </div>
+                      <strong>{session.scores.total}<small>/100</small></strong>
+                    </div>
                     <div className="rubric">
-                      <span>Argument {session.scores.argument}/25</span>
-                      <span>Evidence {session.scores.evidence}/25</span>
-                      <span>Rebuttal {session.scores.rebuttal}/25</span>
-                      <span>Clarity {session.scores.clarity}/25</span>
+                      {([
+                        ["Argument", session.scores.argument],
+                        ["Evidence", session.scores.evidence],
+                        ["Rebuttal", session.scores.rebuttal],
+                        ["Clarity", session.scores.clarity],
+                      ] as const).map(([label, value]) => (
+                        <div key={label} className="meter">
+                          <span>{label}</span>
+                          <i><em style={{ width: `${(value / 25) * 100}%` }} /></i>
+                          <b>{value}/25</b>
+                        </div>
+                      ))}
                     </div>
                     <p>{session.scores.judgeNotes}</p>
-                    <h3>Coach</h3>
-                    <p>{session.scores.coachNotes}</p>
-                    <blockquote>{session.scores.sampleRebuttal}</blockquote>
+                    <div className="coach">
+                      <h3>Coach</h3>
+                      <p>{session.scores.coachNotes}</p>
+                      <p className="card-kicker">Sample rebuttal</p>
+                      <blockquote>{session.scores.sampleRebuttal}</blockquote>
+                    </div>
                   </div>
                 )}
               </>
@@ -249,13 +350,14 @@ export default function App() {
       )}
 
       {view === "progress" && (
-        <section className="card">
+        <section className="card progress-card">
+          <p className="card-kicker">History</p>
           <h2>Progress across rounds</h2>
           <div className="bars">
             {progress.map((row) => (
               <button key={row.id} className="bar-row" onClick={() => openSession(row.id)}>
                 <span>{row.motion_title}<small> · {row.user_side} · {row.difficulty}</small></span>
-                <i style={{ width: `${row.total || 0}%` }} />
+                <i><em style={{ width: `${row.total || 0}%` }} /></i>
                 <b>{row.total ?? "—"}</b>
               </button>
             ))}
@@ -265,7 +367,7 @@ export default function App() {
             {history.map((item) => (
               <button key={item.id} onClick={() => openSession(item.id)}>
                 <strong>{item.motionTitle}</strong>
-                <span>{item.userSide} · {item.difficulty} · {item.phase}</span>
+                <span>{item.userSide} · {item.difficulty} · {item.phase.replace("_", " ")}</span>
               </button>
             ))}
           </div>
