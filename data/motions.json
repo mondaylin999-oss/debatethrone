@@ -1,0 +1,138 @@
+[
+  {
+    "id": "ai-exams",
+    "title": "This House would allow generative AI tools in university exams",
+    "theme": "Education",
+    "for": {
+      "opening": "We should allow generative AI in university exams because the workplace already expects graduates to use these tools. A closed-book memory test no longer measures the skill employers hire for. If the exam asks students to critique, verify, and improve an AI draft, we assess judgment instead of recall.",
+      "rebuttal": "A ban does not restore fairness. Students with paid tutors already have an advantage. A published AI policy, logged prompts, and an oral follow-up make the assessment more honest than pretending the tools do not exist.",
+      "question": "If two students submit the same polished essay, how would your ban prove who actually understood the material?",
+      "sample": "Even if AI is common at work, an exam still needs a moment where the student thinks without a model. Allow AI in take-home projects, and keep a short in-person check for core reasoning."
+    },
+    "against": {
+      "opening": "University exams certify what a student can do alone. If a model writes the argument, the grade no longer belongs to the student. We would keep AI in coursework and revision, and keep the exam as a clean measure of understanding.",
+      "rebuttal": "Oral follow-ups do not scale in a class of two hundred. Logged prompts can be edited. The fair rule is simple: the exam measures the student's own reasoning, and AI stays outside the room.",
+      "question": "What stops a student from submitting a fluent answer they cannot defend five minutes later?",
+      "sample": "Fairness is not only about tutors. A shared rule that every student sits the same unaided paper is easier to enforce than a patchwork of AI logs and interviews."
+    }
+  },
+  {
+    "id": "coding-school",
+    "title": "This House would make coding a compulsory school subject",
+    "theme": "Education",
+    "for": {
+      "opening": "Coding should be compulsory because every subject now sits on software. Students who can read a small program understand how apps, grades, and public services actually work. A short weekly class builds that literacy the same way maths and language already do.",
+      "rebuttal": "Not every student must become an engineer. The motion is about literacy: reading a loop, spotting a biased dataset, and knowing when a tool is guessing. That belongs in the core curriculum.",
+      "question": "If coding stays optional, which students are most likely to miss it, and why does that matter?",
+      "sample": "Make a literacy module compulsory, and keep advanced programming optional. That protects time for arts and sport while still giving every student the basics."
+    },
+    "against": {
+      "opening": "Compulsory coding crowds out languages, arts, and practical skills that many students need more. Schools already struggle to staff maths and science. Adding another required subject without teachers will produce shallow lessons, not confident programmers.",
+      "rebuttal": "Digital literacy can live inside existing subjects: spreadsheets in maths, sources in history, data in science. A separate compulsory coding class is not the only path.",
+      "question": "Where will schools find trained coding teachers for every classroom next year?",
+      "sample": "Offer coding as a strong elective with clubs and labs, and weave basic digital literacy into current subjects instead of forcing a new compulsory course."
+    }
+  },
+  {
+    "id": "social-media-age",
+    "title": "This House would ban social media for children under 16",
+    "theme": "Society",
+    "for": {
+      "opening": "We should ban social media under 16 because the products are designed to hold attention, not to protect developing judgment. Sleep, friendship, and schoolwork suffer when the feed never ends. A clear age rule gives parents and schools a shared line.",
+      "rebuttal": "Age checks are imperfect, but so are alcohol and driving rules. Imperfection is not a reason to leave younger teens inside systems built for engagement metrics.",
+      "question": "What evidence would you need before you accepted that the current design is safe for a 13-year-old?",
+      "sample": "A ban under 16 plus better defaults for older teens is stronger than hoping every family can out-argue an infinite feed."
+    },
+    "against": {
+      "opening": "A ban under 16 pushes young people onto less moderated corners of the internet and cuts them off from friends, study groups, and support communities. The better path is safer defaults, school programmes, and real enforcement against harmful content.",
+      "rebuttal": "Young people already use these platforms to organise projects and find peers. Removing the legal platforms does not remove the social need.",
+      "question": "How would a ban help a rural student whose debate club meets online?",
+      "sample": "Keep access, but require chronological feeds for minors, hide public like counts, and fund digital-literacy classes."
+    }
+  },
+  {
+    "id": "remote-work",
+    "title": "This House believes remote work should be the default for office jobs",
+    "theme": "Work",
+    "for": {
+      "opening": "Remote work should be the default because commuting costs time, money, and attention. Teams already collaborate in shared documents. Offices can remain available for the days that truly need a room, while the default day stays flexible.",
+      "rebuttal": "Culture is built by clear writing, reliable meetings, and fair promotion, not by sitting in the same building. Junior staff can be mentored on a schedule without a daily commute.",
+      "question": "Which office task in a typical week cannot be done well over a call and a shared document?",
+      "sample": "Default to remote, and require office days only for onboarding weeks, workshops, and work that needs physical equipment."
+    },
+    "against": {
+      "opening": "Office work should stay the default because junior staff learn by overhearing decisions, asking quick questions, and building trust. Fully remote defaults isolate new hires and make collaboration slower for work that needs a whiteboard and a shared hour.",
+      "rebuttal": "Flexibility can exist without making remote the default. Two office days can protect mentoring while still cutting some commuting.",
+      "question": "How does a new graduate learn the unwritten rules of a team they never sit with?",
+      "sample": "Keep the office as the default for the first year, and grant remote days after the person has a working network."
+    }
+  },
+  {
+    "id": "mun-veto",
+    "title": "This House would abolish the UN Security Council veto",
+    "theme": "Model UN",
+    "for": {
+      "opening": "The veto lets one permanent member freeze action even when a crisis is clear. That is not stability. It is a permission slip for deadlock. Abolishing the veto would force coalitions to persuade a real majority.",
+      "rebuttal": "Great powers will still matter without a veto, because they have resources and alliances. What they would lose is the ability to stop every other member alone.",
+      "question": "Name one recent crisis where the veto produced a better outcome than a majority vote would have.",
+      "sample": "Replace the veto with a higher majority threshold, so action still needs broad support without a single-state block."
+    },
+    "against": {
+      "opening": "The veto is ugly and useful. It keeps the strongest military powers inside the Council instead of walking away. Without it, resolutions could pass that those powers simply ignore, which would weaken the UN further.",
+      "rebuttal": "Deadlock is costly, but a paper majority that cannot be enforced is worse. The veto is a recognition of power, not a moral prize.",
+      "question": "If a permanent member ignores a resolution, who pays for the enforcement?",
+      "sample": "Keep the veto for Chapter VII enforcement, and remove it from procedural and humanitarian votes."
+    }
+  },
+  {
+    "id": "internship-pay",
+    "title": "This House would require every internship to be paid",
+    "theme": "Careers",
+    "for": {
+      "opening": "Unpaid internships filter for students who can work for free. That is not merit. If the work is useful to the organisation, it should be paid. A wage floor opens the door to students who also need to support themselves.",
+      "rebuttal": "Short job shadows can stay unpaid if they are truly observational. Once a student produces work the team uses, pay is the honest rule.",
+      "question": "Who can afford a three-month unpaid internship in another city?",
+      "sample": "Require pay for any internship longer than two weeks, and publish the wage with the posting."
+    },
+    "against": {
+      "opening": "A strict pay rule will shrink the number of small labs, NGOs, and studios that can host students at all. Some short internships exist to teach, not to extract labour. Killing them removes first experience from the students who need a foot in the door.",
+      "rebuttal": "The better fix is a cap on hours, a learning plan, and a ban on replacing paid staff with unpaid interns. A blanket wage rule ignores organisations with tiny budgets.",
+      "question": "What should a student do if the only lab in their field cannot meet the new wage rule?",
+      "sample": "Allow unpaid observational placements under four weeks, and require pay once the intern owns deliverable work."
+    }
+  },
+  {
+    "id": "public-transit",
+    "title": "This House would make city public transport free at the point of use",
+    "theme": "Cities",
+    "for": {
+      "opening": "Free public transport raises ridership, cuts fare-collection costs, and helps students and low-wage workers reach class and jobs. Cities already subsidise roads. Making the bus free treats mobility as public infrastructure.",
+      "rebuttal": "The lost fare revenue is real, but so is the cost of congestion and exclusion. A dedicated city tax or parking levy can fund the service more fairly than a turnstile.",
+      "question": "How many students skip an opportunity because the daily fare is the deciding cost?",
+      "sample": "Make buses free, keep a small metro fare at peak hours, and fund the gap with congestion pricing."
+    },
+    "against": {
+      "opening": "Free fares sound kind and often crowd the system without fixing frequency or safety. If buses are late and packed, a zero price does not help the student who still arrives after the lecture starts. Money is better spent on more vehicles and cleaner stations.",
+      "rebuttal": "Targeted passes for students and low-income riders keep the benefit without giving free rides to people who can pay.",
+      "question": "If the buses are already full at 8 am, what does a free fare change for the rider?",
+      "sample": "Fund frequent service first, and offer free student passes rather than a universal zero fare."
+    }
+  },
+  {
+    "id": "interview-ai",
+    "title": "This House believes job interviews should be scored by humans, not AI screeners",
+    "theme": "Interviews",
+    "for": {
+      "opening": "A first interview is a judgment about potential, context, and communication. AI screeners reward keyword patterns and punish accents, pauses, or unusual career paths. Humans should score interviews, and software should only schedule and take notes.",
+      "rebuttal": "Human panels are biased too, which is why we need rubrics, two interviewers, and written reasons. Replacing one opaque judge with another does not create fairness.",
+      "question": "If an AI screener rejects a candidate, who explains the decision in plain language?",
+      "sample": "Use software to transcribe and check rubric coverage, and keep the score with trained human interviewers."
+    },
+    "against": {
+      "opening": "Human-only screening is slow and inconsistent. A well-audited AI screener can apply the same rubric to every candidate, flag missing evidence, and leave humans to review borderline cases. The motion's ban would protect an unfair status quo.",
+      "rebuttal": "The risk is unaudited models. The answer is published criteria, bias tests, and a human appeal, not a return to whoever happened to read the CV that morning.",
+      "question": "How many qualified candidates never get a human look because the pile is too large?",
+      "sample": "Let AI rank against a public rubric, require a human to confirm every rejection, and audit outcomes each term."
+    }
+  }
+]
